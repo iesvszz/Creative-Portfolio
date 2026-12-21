@@ -3741,9 +3741,11 @@ const HELIXWORK=(function(){
   const gridScroll=p=>easeInOut(seg(p,PHASE.gridScroll[0],PHASE.gridScroll[1]));
   const px=v=>v.toFixed(2)+'px';
   const SCREENS=6;                                   // story length, in screen heights
-  // ribbon: twelve frames, three per project; the closing grid: one landing frame per project
-  const frames=[]; [0,1,2].forEach(v=>PROJECTS.forEach(p=>frames.push({src:`assets/work/${p.id}-${v}.webp`,title:p.name})));
-  const ribbon=Array.from({length:12},(_,i)=>frames[i%frames.length]).reverse(), tiles=PROJECTS.map(p=>({src:`assets/work/${p.id}-0.webp`,title:p.name,cat:p.cat,href:'#work-'+p.id}));
+  // ribbon: twelve frames, designs and project frames in turn; the closing grid: one landing frame per project
+  const pframes=[]; [0,1,2].forEach(v=>PROJECTS.forEach(p=>pframes.push({src:`assets/work/${p.id}-${v}.webp`,title:p.name,cat:p.cat,href:'#work-'+p.id,credit:p.cat+' · frame 0'+(v+1)})));
+  const dframes=DESIGNS.map(d=>({src:`assets/designs/wide/${d.id}.webp`,title:d.n,cat:d.k,href:'#work-21knots',credit:'21Knots · '+d.k}));
+  const frames=[]; for(let i=0;i<Math.max(pframes.length,dframes.length);i++){ if(dframes[i]) frames.push(dframes[i]); if(pframes[i]) frames.push(pframes[i]) }
+  const ribbon=frames.slice(0,12).reverse(), tiles=PROJECTS.map(p=>({src:`assets/work/${p.id}-0.webp`,title:p.name,cat:p.cat,href:'#work-'+p.id}));
   const S=HX.slices, n=ribbon.length;
   const letters=(t,d0)=>[...t].map((c,i)=>`<span class="hrh-ch" style="animation-delay:${(d0+i*.045).toFixed(3)}s">${c===' '?'<span style="display:inline-block;width:.12em"></span>':c}</span>`).join('');
   const GREET='Selected', NAME='Work’';
@@ -3811,7 +3813,7 @@ const HELIXWORK=(function(){
 
     // ---- the focus grid (after FocusGrid): a full-screen wall of frames under a lens. It lives in this scene, so the fisheye brings it in ----
     const FG=(function(){
-      const items=frames.map((f,i)=>{ const pr=PROJECTS[i%PROJECTS.length], v=Math.floor(i/PROJECTS.length); return {src:f.src,title:pr.name,credit:pr.cat+' · frame 0'+(v+1),href:'#work-'+pr.id} });
+      const items=frames.map(f=>({src:f.src,title:f.title,credit:f.credit,href:f.href}));
       const texOf=new Map(ribbon.map((r,i)=>[r.src,cardTex[i]])); items.forEach(it=>{ if(!texOf.has(it.src)) texOf.set(it.src,loader.load(it.src)) });
       const SQ=Math.sqrt(2*Math.PI);
       const erf=x=>{const s=Math.sign(x),a=Math.abs(x),t=1/(1+.3275911*a);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a))};
@@ -4119,24 +4121,67 @@ const SKILLWALL=(function(){
   function uncover(r){ covers.forEach((c,i)=>{ const o=ORDER.indexOf(i), k=Math.min(1,Math.max(0,(r-o*.11)/.42)), e=k*k;
     c.visible=k<1; c.rotation.x=e*1.62; c.rotation.z=Math.sin(k*Math.PI)*wob[i]; c.position.y=-Math.max(0,k-.75)*12; c.position.z=D+.02+e*.6 });
     return i=>{ const o=ORDER.indexOf(i); return Math.min(1,Math.max(0,(r-o*.11-.12)/.4)) } }
-  // ---- one framed design per letter: a slim black frame, the print set flush, a soft shadow on the white wall
-  const frameM=new T.MeshStandardMaterial({color:lin('#111111'),roughness:.4,metalness:.15});
-  const texL=new T.TextureLoader(), MAXA=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  const FW=[2.6,3.7,3.9,3.6,3.3,3.3];
-  function frame(i){ const d=DESIGNS[i], w=FW[i], h=w*d.h/d.w, b=.1, g=new T.Group();
-    const body=new T.Mesh(new T.BoxGeometry(w+b*2,h+b*2,.14),frameM); body.position.z=.07; body.castShadow=true; body.receiveShadow=true; g.add(body);
-    const tex=texL.load('assets/designs/'+d.id+'.webp'); if('encoding' in tex) tex.encoding=T.sRGBEncoding; tex.anisotropy=MAXA;
-    const img=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,toneMapped:false})); img.position.z=.145; g.add(img);
+  // ---- skill screens, drawn on canvases
+  const K='#0A0A0A', M='#430001', W='#F7F3EE', R='#C8161E';
+  function screen(i,w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); const f=(s,wt)=>`${wt||600} ${s}px "DM Sans", Arial, sans-serif`;
+    const rr=(x,y,ww,hh,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(x,y,ww,hh,r):g.rect(x,y,ww,hh);g.fill()};
+    g.fillStyle=W; g.fillRect(0,0,w,h);
+    const top=(t)=>{g.fillStyle=K;g.font=f(h*.03,700);g.fillText('IESVSZ',w*.06,h*.06);g.fillStyle=R;g.font=f(h*.026,600);g.textAlign='right';g.fillText(t,w*.94,h*.06);g.textAlign='left'};
+    if(i===0){ top('Moodboard'); const cols=[M,K,R,'#e9dccf',M,'#d8c9b8'];
+      for(let n=0;n<6;n++){rr(w*.06+(n%2)*w*.45,h*.1+Math.floor(n/2)*h*.2,w*.43,h*.18,18,cols[n])}
+      g.fillStyle=K;g.font=f(h*.06,900);g.fillText('Story first.',w*.06,h*.8);g.font=f(h*.024,500);g.fillStyle='#6b6b6b';g.fillText('Mood, voice and rules for the work.',w*.06,h*.85);
+      rr(w*.06,h*.89,w*.88,h*.06,h*.03,K); g.fillStyle=W;g.font=f(h*.024,700);g.textAlign='center';g.fillText('Set the direction',w/2,h*.928);g.textAlign='left';
+    } else if(i===1){ top('Type & colour'); g.fillStyle=K; g.font=`900 ${h*.42}px "DM Sans", Arial`; g.fillText('Aa',w*.05,h*.52);
+      g.font=f(h*.045,700); g.fillText('DM Sans',w*.56,h*.22); g.font=f(h*.03,500); g.fillStyle='#6b6b6b'; g.fillText('Display · Text · Mono',w*.56,h*.29);
+      [K,M,R,W,'#e9dccf'].forEach((c,n)=>{rr(w*.56+n*w*.075,h*.36,w*.06,w*.06,w*.03,c); if(c===W){g.strokeStyle='#ccc';g.lineWidth=2;g.stroke()}});
+      g.strokeStyle='rgba(10,10,10,.14)'; g.lineWidth=2; for(let n=0;n<=12;n++){const x=w*.05+n*w*.075; g.beginPath(); g.moveTo(x,h*.62); g.lineTo(x,h*.94); g.stroke()}
+      rr(w*.05,h*.66,w*.45,h*.24,10,M); rr(w*.53,h*.66,w*.22,h*.11,10,K); rr(w*.53,h*.79,w*.22,h*.11,10,R); rr(w*.78,h*.66,w*.17,h*.24,10,'#e9dccf');
+    } else if(i===2){ g.fillStyle='#111'; g.fillRect(0,0,w,h); rr(0,0,w,h*.07,0,'#1d1d1d'); ['#ff5f57','#febc2e','#28c840'].forEach((c,n)=>{g.fillStyle=c;g.beginPath();g.arc(w*.03+n*w*.03,h*.035,h*.014,0,7);g.fill()});
+      g.fillStyle='#9a9a9a'; g.font=f(h*.03,500); g.fillText('hero.tsx',w*.14,h*.045);
+      const lines=[[R,'export function '],[W,'Hero'],['#9a9a9a','() {'],null,['#9a9a9a','  const '],[W,'curls '],['#9a9a9a','= '],[R,'useStrands'],[W,'(860)'],null,['#9a9a9a','  return '],[W,'<Stage '],[R,'physics'],[W,' />'],null,['#9a9a9a','}']];
+      let x=w*.06,y=h*.17; g.font=`500 ${h*.042}px "DM Sans", Arial, sans-serif`;
+      for(const s of lines){ if(!s){x=w*.06;y+=h*.075;continue} g.fillStyle=s[0]; g.fillText(s[1],x,y); x+=g.measureText(s[1]).width }
+      for(let n=0;n<5;n++){ g.fillStyle='rgba(247,243,238,.12)'; rr(w*.06,h*(.55+n*.075),w*(.25+((n*37)%40)/100),h*.03,6,'rgba(247,243,238,.12)') }
+      rr(w*.66,h*.55,w*.28,h*.3,10,M); g.fillStyle=W; g.font=f(h*.05,800); g.fillText('100',w*.7,h*.69); g.font=f(h*.025,500); g.fillText('Lighthouse target',w*.7,h*.75);
+    } else if(i===3){ top('Easing'); g.strokeStyle='rgba(10,10,10,.15)'; g.lineWidth=2; g.strokeRect(w*.08,h*.12,w*.84,w*.84);
+      g.strokeStyle=R; g.lineWidth=w*.014; g.beginPath(); g.moveTo(w*.08,h*.12+w*.84); g.bezierCurveTo(w*.08+w*.84*.65,h*.12+w*.84,w*.08+w*.84*.35,h*.12,w*.92,h*.12); g.stroke();
+      [[.08,.12+.84*w/h],[.92,.12]].forEach(([a,b])=>{g.fillStyle=K;g.beginPath();g.arc(w*a,h*b,w*.025,0,7);g.fill()});
+      g.fillStyle=K; g.font=f(h*.034,700); g.fillText('power3.inOut',w*.08,h*.12+w*.84+h*.06);
+      for(let n=0;n<3;n++){ rr(w*.08,h*(.66+n*.085),w*.84,h*.055,h*.0275,'#eee6dc'); rr(w*(.1+n*.18),h*(.66+n*.085)+h*.01,w*(.3+n*.08),h*.035,h*.0175,n===1?R:M) }
+    } else if(i===4){ g.fillStyle=K; g.fillRect(0,0,w,h); for(let n=0;n<900;n++){ const t=n/900*Math.PI*14, r=(n/900)*h*.42, x=w/2+Math.cos(t)*r*1.25, y=h/2+Math.sin(t)*r*.9;
+        g.fillStyle=n%7===0?R:`rgba(247,243,238,${.25+.6*(n/900)})`; g.beginPath(); g.arc(x,y,1.2+2.6*(n/900),0,7); g.fill() }
+      g.fillStyle=W; g.font=f(h*.05,800); g.fillText('Particles',w*.05,h*.1); g.font=f(h*.03,500); g.fillStyle='#9a9a9a'; g.fillText('900 points · one spiral',w*.05,h*.16);
+    } else { top('User flow'); const box=(x,y,t,c)=>{rr(w*x,h*y,w*.38,h*.09,14,c);g.fillStyle=c===W?K:W;g.font=f(h*.03,700);g.fillText(t,w*x+w*.04,h*y+h*.058)};
+      box(.31,.13,'Problem',M); box(.08,.33,'Booking',K); box(.54,.33,'Billing',K); box(.31,.53,'One system',R);
+      g.strokeStyle=K; g.lineWidth=4; [[.5,.22,.27,.33],[.5,.22,.73,.33],[.27,.42,.5,.53],[.73,.42,.5,.53]].forEach(([a,b,c2,d])=>{g.beginPath();g.moveTo(w*a,h*b);g.lineTo(w*c2,h*d);g.stroke()});
+      g.fillStyle=K; g.font=f(h*.05,800); g.fillText('Map it first.',w*.08,h*.78); g.font=f(h*.026,500); g.fillStyle='#6b6b6b'; g.fillText('States, edge cases, then the screens.',w*.08,h*.83);
+      rr(w*.08,h*.88,w*.84,h*.06,h*.03,K); g.fillStyle=W; g.font=f(h*.024,700); g.textAlign='center'; g.fillText('Continue',w/2,h*.918); g.textAlign='left' }
+    const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t }
+
+  // ---- devices
+  const bodyM=new T.MeshStandardMaterial({color:lin('#cfcac4'),roughness:.35,metalness:.55});
+  const bezelM=new T.MeshStandardMaterial({color:'#101010',roughness:.5});
+  const rounded=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2; s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h); s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s};
+  function slab(w,h,r,d,tex){ const g=new T.Group();
+    const body=new T.Mesh(new T.ExtrudeGeometry(rounded(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2,curveSegments:6}),bodyM); body.castShadow=true; g.add(body);
+    const bez=new T.Mesh(new T.ShapeGeometry(rounded(w-.08,h-.08,r*.9),6),bezelM); bez.position.z=d+.035; g.add(bez);
+    const scr=new T.Mesh(new T.PlaneGeometry(w-.26,h-.26),new T.MeshBasicMaterial({map:tex,toneMapped:false})); scr.position.z=d+.04; g.add(scr); return g }
+  function device(kind,i){
+    if(kind==='phone') return slab(1.9,3.95,.28,.16,screen(i,720,1500));
+    if(kind==='tablet') return slab(4.6,3.3,.24,.14,screen(i,1200,840));
+    const g=new T.Group(); const lid=slab(5.2,3.4,.16,.1,screen(i,1280,820)); lid.position.y=1.7; lid.rotation.x=-.16; g.add(lid);
+    const base=new T.Mesh(new T.ExtrudeGeometry(rounded(5.4,3.3,.2),{depth:.14,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:1}),bodyM); base.rotation.x=-Math.PI/2; base.position.set(0,0,1.65); base.castShadow=true; g.add(base);
+    const keys=new T.Mesh(new T.PlaneGeometry(4.6,1.7),new T.MeshStandardMaterial({color:lin('#2a2a2a'),roughness:.6})); keys.rotation.x=-Math.PI/2; keys.position.set(0,.165,.95); g.add(keys);
     return g }
-  // where each frame hangs in front of its letter: [x offset, y, z, tilt y]
-  const PLACE=[[0,5.0,D+.5,.1],[.25,5.0,D+.45,-.08],[0,5.0,D+.5,.06],[0,5.7,D+.55,.1],[.1,5.0,D+.5,-.08],[0,5.0,D+.5,.1]];
-  const devices=SKILLS.map((s,i)=>{ const d=frame(i); const p=PLACE[i]; d.position.set(letterX[i]+p[0],p[1],p[2]); d.rotation.y=p[3]; d.userData={y:p[1],ph:i*1.3,dev:'frame'}; scene.add(d); return d });
+  // where each device sits on its letter: [x offset, y, z, tilt y]
+  const PLACE=[[0,4.6,D+.55,.12],[.2,3.2,D+.5,-.08],[0,.02,D+.25,0],[0,4.2,D+.6,.1],[.1,5.4,D+.5,-.1],[0,4.4,D+.55,.12]];
+  const devices=SKILLS.map((s,i)=>{ const d=device(s.dev,i); const p=PLACE[i]; d.position.set(letterX[i]+p[0],p[1],p[2]); d.rotation.y=p[3]; d.userData={y:p[1],ph:i*1.3,dev:s.dev}; scene.add(d); return d });
 
   // ---- camera path: overview, a close-up per letter, overview
   const fovT=Math.tan(15*Math.PI/180);
   const stops=()=>{ const asp=Math.max(.5,cam.aspect), close=Math.max(15.5/(2*fovT), (11/asp)/(2*fovT)), wide=Math.max((total*1.12/2)/(fovT*asp),18/(2*fovT));
     const ov={x:0,y:5.4,z:wide,tx:0,ty:5.2};
-    return [{x:0,y:5.2,z:wide*.9,tx:0,ty:5.2},ov].concat(letterX.map((x,i)=>({x:x+.7,y:5.1,z:close,tx:x,ty:4.2}))).concat([{...ov,z:wide*1.04}]) };
+    return [{x:0,y:5.2,z:wide*.9,tx:0,ty:5.2},ov].concat(letterX.map((x,i)=>({x:x+.7,y:4.9,z:close,tx:x,ty:4}))).concat([{...ov,z:wide*1.04}]) };
   const sm=t=>t*t*(3-2*t);
   let VW=0,VH=0, curP=0, active=-1, mx=0, my=0, smx=0, smy=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
