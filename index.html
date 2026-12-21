@@ -141,7 +141,7 @@ h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:
 .js #top .h-cue{opacity:0;transition:opacity 1s ease 2.4s}.js #top.in .h-cue{opacity:1}
 /* ---------- skills wall: IESVSZ in hollow 3D letters ---------- */
 #skills{position:relative;height:1000svh;padding:0}
-.sw-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#EDEAE4;color:#0B0B0B}
+.sw-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#FFFFFF;color:#0B0B0B}
 .sw-canvas{position:absolute;inset:0}
 .sw-canvas canvas{display:block;width:100%;height:100%}
 .sw-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 55%,rgba(207,196,180,0) 55%,rgba(150,132,112,.28) 100%)}
@@ -174,10 +174,11 @@ h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:
 .sw-cap>*{opacity:0;transform:translateY(18px)}
 .sw-cap.in>*{opacity:1;transform:none;transition:opacity .6s ease,transform .8s var(--ease)}
 .sw-cap.in>*:nth-child(2){transition-delay:.08s}
+@media (min-width:901px){.sw-cap{left:auto;right:var(--pad);bottom:max(24px,4svh);max-width:min(30vw,380px);text-align:right}.sw-cap-n{font-size:12px;margin-bottom:6px}.sw-cap-t{font-size:clamp(22px,2vw,34px)}.sw-cap-d{font-size:14px;margin-top:8px;margin-left:auto}}
 @media (max-width:900px){.sw-cap{max-width:none;right:var(--pad)}.sw-cap-t{font-size:clamp(26px,8vw,40px)}}
 #lab .lab-h{display:none!important}
 #lab > div:nth-of-type(1) > div:nth-of-type(3){display:none!important}
-.sw-static .sw-canvas{background:radial-gradient(ellipse at 50% 60%,#f7f5f1,#e2ddd5)}
+.sw-static .sw-canvas{background:#FFFFFF}
 body[data-scene="skills"]{--ao:0;--ay:8%;--sun:0}
 #top.settled .h-name text{transition:opacity .5s ease!important}
 /* ---------- camera transitions between hero, skills and world ---------- */
@@ -535,6 +536,8 @@ dialog p{color:var(--mute);margin-bottom:22px}
 .vc-bub p{font:500 15px/1.4 var(--sans);color:#0B0B0B;min-height:2.8em;letter-spacing:-.01em}
 .vc-bub span{display:block;margin-top:8px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 @media (max-width:900px){.vc-beacon{width:64px;height:64px;margin:-32px 0 0 -32px}.vc-beacon b{font-size:10px}.vc-bub p{font-size:14px}}
+#eaBook{display:none!important}
+#contact>footer{display:none!important}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 
 /* ================= clean pass: quieter type, no ornaments, blur kept for the work lens only ================= */
@@ -854,7 +857,7 @@ input:focus,textarea:focus{border-color:currentColor}
 .h-face .hf.on{opacity:1}
 .h-face .hf{transition:opacity .34s ease}
 .h-face .hf{transition:opacity .16s linear}
-.h-portal{position:absolute;inset:0;z-index:6;background:#EDEAE4;clip-path:circle(0px at 50% 50%);pointer-events:none;visibility:hidden}
+.h-portal{position:absolute;inset:0;z-index:6;background:#FFFFFF;clip-path:circle(0px at 50% 50%);pointer-events:none;visibility:hidden}
 .h-face::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-2%;height:30%;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(30,4,6,.5),transparent 70%);z-index:-1}
 .h-txt{position:absolute;margin:0;color:#FFF6EC;line-height:1;font-family:var(--display);font-weight:700;pointer-events:auto}
 .h-txt .hv{display:block;width:max-content;cursor:default}
@@ -894,7 +897,7 @@ input:focus,textarea:focus{border-color:currentColor}
 .js #top.done .hn-w b{transition-delay:0s}
 .js #top .h-cue{opacity:0;transition:opacity 1s ease .8s}.js #top.named .h-cue{opacity:1}
 body[data-scene="top"] .nav{color:#FFF6EC}body[data-scene="top"] .nav .btn{border-color:rgba(255,246,236,.5);color:#FFF6EC}
-.fx-flash.zf{background:#EDEAE4!important}.fx-flash.zf::after{display:none}
+.fx-flash.zf{background:#FFFFFF!important}.fx-flash.zf::after{display:none}
 @media (max-width:760px){
   .h-face{height:50%}
   .h-left{left:6vw;top:14svh}.h-right{right:6vw;top:14svh}
@@ -1344,7 +1347,7 @@ h2,.word{letter-spacing:-.045em}
 .ea-splash{position:absolute;inset:0;z-index:20;height:100svh;background:#0B0B0B;display:flex;flex-direction:column;justify-content:center;align-items:center;-webkit-mask-image:radial-gradient(circle var(--hole,0px) at 50% 50%,transparent calc(var(--hole,0px) - 1px),#000 var(--hole,0px));mask-image:radial-gradient(circle var(--hole,0px) at 50% 50%,transparent calc(var(--hole,0px) - 1px),#000 var(--hole,0px))}
 .ea-splash.gone{display:none}
 .ea-splash{left:50%;right:auto;width:100vw;translate:-50% 0}
-@media (min-width:1024px) and (min-aspect-ratio:5/4){#contact .ea-portrait{bottom:-60px;height:calc(var(--ph,70vh) + 60px)}}
+@media (min-width:1024px) and (min-aspect-ratio:5/4){#contact .ea-portrait{bottom:-122px;height:calc(var(--ph,70vh) + 122px)}}
 .ea-splash-roles{position:absolute;top:30px;left:var(--pad);margin:0;color:rgba(245,243,239,.7);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
 .ea-splash-roles i{font-style:normal;color:var(--ea-acc2)}
 .ea-splash-name{width:min(88vw,130svh);max-height:70%;overflow:visible}
@@ -1477,7 +1480,7 @@ h2,.word{letter-spacing:-.045em}
       <h2 class="lab-h"><span class="l">my</span><span class="r">(designs)</span></h2>
       <p class="lab-sub">Chapter 05 · Pages from the sketchbook</p>
     </div>
-    <div class="lab-good"><h3>every page<br>is a real frame</h3><p>screens from 21Knots, Zeroqu, Knotline and TERESA, pinned to the sky. tap one to read its story. keep scrolling and the wind takes them.</p></div>
+    <div class="lab-good"><h3>every page<br>is a real frame</h3><p>campaign posts, brochure pages and milestone posts made for 21Knots, pinned to the sky. tap one to read its story. keep scrolling and the wind takes them.</p></div>
     <div class="lab-intro"><h3>Curious about<br>the mind behind<br>the pages?</h3><p>The wind has taken them. Their author is next.</p></div>
     <div class="lab-detail" id="labDetail" aria-live="polite">
       <span class="ld-k" id="ldK"></span>
@@ -2739,15 +2742,21 @@ return Lenis;})();
 <script>
 /* ============ CONTENT — edit here ============ */
 const CONFIG = { email:'', linkedin:'', github:'', resume:'', tz:'Asia/Kolkata', tzLabel:'India' };
+const DESIGNS = [
+ {id:'cruise-cover',   n:'Cruise, year one',        k:'Brochure cover', w:778,h:1100, d:'The cover of a year-in-review for 21Knots’ first year in the cruise industry: one ship, one word, set big.'},
+ {id:'environment-day',n:'Environment Day',         k:'Campaign post',  w:800,h:800,  d:'Sustainable shipping, leaving only waves behind: a container ship’s wake turns into a green road.'},
+ {id:'ahtsv',          n:'AHTSV outfitting',        k:'Project post',   w:800,h:800,  d:'Outfitting an anchor handling tug supply vessel for geotechnical survey work: structural assessment, fabrication strategy and deck integration.'},
+ {id:'oceans-day',     n:'Oceans Day',              k:'Campaign post',  w:800,h:800,  d:'A split-level ocean for World Oceans Day: the ship above the surface, whales and light rays below.'},
+ {id:'mo32',           n:'MO32 inspections',        k:'Milestone post', w:800,h:1000, d:'Ten-plus MO32 inspections in one month across Singapore, Japan, South Korea and China, told as flagged ships converging on Australia.'},
+ {id:'prepurchase',    n:'Pre-purchase inspections',k:'Milestone post', w:800,h:1000, d:'Fifteen-plus pre-purchase inspections across Asia in a single month: a tug, a tanker and a container ship in one line-up.'},
+ {id:'cruise-year',    n:'Cruise, field notes',     k:'Brochure page',  w:778,h:1100, d:'Photographs from the cruise terminals, laid out as a collage for the one-year story.'}];
 const PROJECTS = [
  {id:'21knots', name:'21Knots', cat:'Maritime Technology', env:'ocean',
   intro:'Website, design and service-experience work for a maritime technology brand: deep water, ship silhouettes and technical drawing as the visual language.'},
  {id:'zeroqu', name:'Zeroqu', cat:'Maritime Intelligence', env:'data',
   intro:'Product experiences for maritime data: vessel performance and regulatory views such as CII, EU ETS and FuelEU Maritime, shown as calm, legible dashboards.'},
  {id:'knotline', name:'Knotline', cat:'Digital Publications', env:'books',
-  intro:'An immersive digital publication concept built around a bookshelf: covers you can pull out, open and read as interactive editions.'},
- {id:'teresa', name:'TERESA', cat:'Autonomous Healthcare', env:'device',
-  intro:'An autonomous healthcare device prototype: clean product design, mechanical architecture and component breakdowns, lit in clinical blue.'}
+  intro:'An immersive digital publication concept built around a bookshelf: covers you can pull out, open and read as interactive editions.'}
 ];
 const CASE_SECTIONS = [
  ['Problem and context','Who needed this and what was in the way.'],['Objectives','What the work had to achieve.'],
@@ -2859,8 +2868,7 @@ $$('.xp').forEach((card,i)=>{ const c=$('canvas',card),g=c.getContext('2d'),m={x
 addEventListener('keydown',e=>{ if(e.key==='Escape'){const b=$('.xp.big'); if(b)$('button',b).click(); else if($('#case').classList.contains('open'))location.hash='work'} });
 
 /* ============ experiment lab: ten posters scatter, gather into a revolving ring; click one to open it (three.js) ============ */
-const LABX=[0,1,2].flatMap(v=>PROJECTS.map(p=>({n:p.name,k:p.cat,id:p.id,v,src:`assets/work/${p.id}-${v}.webp`,
-  d:[p.intro,'A closer frame: the details that took the longest.','Another angle. The case study tells the full story.'][v],go:'#work-'+p.id})));
+const LABX=DESIGNS.map(x=>({n:x.n,k:x.k,id:x.id,v:0,src:`assets/designs/${x.id}.webp`,d:x.d,go:'#work-21knots'}));
 /* ============ the designs sky: lit, layered, drifting clouds drawn by a shader; at the end a big "about" rises
    and the camera flies into its o, like a bird diving through a gap in the clouds, straight into the next chapter ============ */
 const SKY=(function(){
@@ -2978,7 +2986,7 @@ const LAB=(function(){
   $('#labKeys').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) open(+b.dataset.i)});
   let sel=-1;
   function open(i){ sel=i; const x=LABX[i]; dN.textContent=x.n; dK.textContent=`${String(i+1).padStart(2,'0')} / ${String(LABX.length).padStart(2,'0')} · ${x.k}`; dD.textContent=x.d;
-    dGo.firstChild.textContent='read the case ';
+    dGo.firstChild.textContent='see the 21Knots work ';
     const src=texs[i]&&texs[i].image; if(src&&dImg){ dImg.width=src.width; dImg.height=src.height; dImg.getContext('2d').drawImage(src,0,0) }
     det.classList.add('on'); sec.classList.add('lab-open') }
   function close(){ sel=-1; det.classList.remove('on'); sec.classList.remove('lab-open') }
@@ -2994,19 +3002,18 @@ const LAB=(function(){
   const scene=new T.Scene(), cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,0,14);
   const RED='#7A0E12', RED2='#B3121A', INK='#0B0B0B', PAPER='#F5F3EF', CREAM='#E9E1D3';
   const IMGS=LABX.map(()=>null);
-  function poster(i,v){ const w=480,h=672,c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'), x=LABX[i], im=IMGS[i];
-    const dark=(i+v)%3===0, bg=dark?INK:(i%2?PAPER:CREAM), fg=dark?PAPER:INK;
-    g.fillStyle=bg; g.fillRect(0,0,w,h);
-    const m=22, iw=w-m*2, ih=h*.7;
-    if(im&&im.naturalWidth){ const ar=im.naturalWidth/im.naturalHeight, sx=v===1?.15:v===2?.55:.32, cw=im.naturalHeight*(iw/ih);
-      g.drawImage(im,Math.max(0,Math.min(im.naturalWidth-cw,(im.naturalWidth-cw)*sx/.7)),0,Math.min(cw,im.naturalWidth),im.naturalHeight,m,m+40,iw,ih) }
-    else { g.fillStyle=RED; g.fillRect(m,m+40,iw,ih) }
-    g.fillStyle=fg; g.font=`500 15px "DM Sans",sans-serif`; g.globalAlpha=.7; g.textAlign='left'; g.fillText(`IESVSZ · ${String(i+1).padStart(2,'0')}`,m,m+22); g.textAlign='right'; g.fillText(x.k.toUpperCase(),w-m,m+22); g.globalAlpha=1;
-    g.textAlign='left'; g.font=`400 40px "Agrandir Grand",Poppins,sans-serif`; g.fillText(x.n,m,h-60);
-    g.fillStyle=RED; g.fillRect(m,h-40,46,5); g.fillStyle=fg; g.globalAlpha=.65; g.font=`500 15px "DM Sans",sans-serif`; g.fillText(['the hero frame','up close','another angle'][v],m+60,h-34); g.globalAlpha=1;
+  function poster(i,v){ const w=600,h=840,c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'), x=LABX[i], im=IMGS[i];
+    g.fillStyle=i%2?PAPER:'#FFFFFF'; g.fillRect(0,0,w,h);
+    const m=28, top=m, foot=104, aw=w-m*2, ah=h-top-foot;
+    if(im&&im.naturalWidth){ const k=Math.min(aw/im.naturalWidth,ah/im.naturalHeight), iw=im.naturalWidth*k, ih=im.naturalHeight*k, ix=(w-iw)/2, iy=top+(ah-ih)/2;
+      g.save(); g.shadowColor='rgba(11,11,11,.18)'; g.shadowBlur=14; g.shadowOffsetY=4; g.drawImage(im,ix,iy,iw,ih); g.restore() }
+    else { g.fillStyle=RED; g.fillRect(m,top,aw,ah) }
+    g.fillStyle=INK; g.textAlign='left'; g.font=`400 30px "Agrandir Grand",Poppins,sans-serif`; g.fillText(x.n,m,h-foot+46);
+    g.fillStyle=RED; g.fillRect(m,h-36,40,4); g.fillStyle=INK; g.globalAlpha=.62; g.font=`500 16px "DM Sans",sans-serif`; g.fillText(x.k,m+52,h-30);
+    g.textAlign='right'; g.fillText(`21Knots · ${String(i+1).padStart(2,'0')}`,w-m,h-30); g.globalAlpha=1;
     const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; t.anisotropy=8; return t }
   /* --- the papers: small, two-sided, and soft — a shader bends each one as it rides the wind --- */
-  const D=LABX.length, N=D*2, PW=.84, PH=1.18;
+  const D=LABX.length, N=D*3, PW=.84, PH=1.18;
   const geo=new T.PlaneGeometry(PW,PH,10,14);
   const VS=`uniform float uT,uPh,uBend,uCurl;varying vec2 vUv;varying float vSh;
     void main(){ vUv=uv; vec3 p=position;
@@ -3021,7 +3028,7 @@ const LAB=(function(){
   const papers=[], hits=[];
   const make=()=>{ papers.forEach(c=>scene.remove(c.m)); papers.length=0; hits.length=0;
     let s=7; const r=()=>((s=(s*16807)%2147483647)/2147483647);
-    for(let n=0;n<N;n++){ const i=n%D, v=LABX[i].v, map=n<D?poster(i,v):texs[i]; if(n<D) texs[i]=map;
+    for(let n=0;n<N;n++){ const i=(n%D+Math.floor(n/D)*3)%D, v=LABX[i].v, map=n<D?poster(i,v):texs[i]; if(n<D) texs[i]=map;
       const mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,uniforms:{map:{value:map},uBack:{value:backC},uT:{value:0},uPh:{value:r()*6.28},uBend:{value:.8},uCurl:{value:.1},uLit:{value:1},uHi:{value:0}}});
       const m=new T.Mesh(geo,mat); m.userData.i=i; m.userData.n=n; scene.add(m); hits.push(m);
       papers.push({m,i,v,n,u:mat.uniforms,
@@ -3048,7 +3055,7 @@ const LAB=(function(){
   cv.addEventListener('pointerleave',()=>{hover=-1; mouse.in=false});
   cv.addEventListener('pointerdown',e=>{ moved=0; if(!ready()) return; drag={x:e.clientX,moved:0} });
   addEventListener('pointerup',()=>{ if(drag){ moved=drag.moved; drag=null } });
-  cv.addEventListener('click',e=>{ if(!ready()||moved>6) return; const n=pick(e); if(n>=0) open(n%D); else if(sel>=0) close() });
+  cv.addEventListener('click',e=>{ if(!ready()||moved>6) return; const n=pick(e); if(n>=0&&papers[n]) open(papers[n].i); else if(sel>=0) close() });
   new IntersectionObserver(es=>{on=es.some(e=>e.isIntersecting); if(!on&&sel>=0) close()}).observe(sec);
   function resize(){ const r=holder.getBoundingClientRect(); if(r.width===VW&&r.height===VH) return; VW=r.width; VH=r.height; renderer.setSize(VW,VH,false); cam.aspect=VW/VH; cam.updateProjectionMatrix() }
   const hw=()=>Math.tan(17*Math.PI/180)*14*cam.aspect+1.2;
@@ -3079,7 +3086,7 @@ const LAB=(function(){
     const rS=(narrow?.6:.78)*fit, R=N*PW*rS*1.03/TAU, rcx=narrow?0:X*.37, rcy=narrow?1.45:0, ct=Math.cos(rTx);
     ringE.set(rTx,0,narrow?rTz*.55:rTz,'ZXY'); ringQ.setFromEuler(ringE);
     // wall geometry (state 2)
-    const gS=(narrow?.9:1.28)*fit, gcols=6, gx=PW*gS*1.14, gy=PH*gS*1.12, slide=(cur-S2[0])*1.4;
+    const gS=(narrow?.9:1.28)*fit, gcols=7, gx=PW*gS*1.14, gy=PH*gS*1.12, slide=(cur-S2[0])*1.4;
     wallE.set(narrow?-.62:-.78,narrow?0:.18,narrow?.3:.42); wallQ.setFromEuler(wallE);
     papers.forEach((c,k)=>{
       // --- free flight: wind, flutter, and the cursor's gust
@@ -3332,8 +3339,8 @@ const VOICES=null; // the group chat left the story
 
 /* ============ case studies (hash routes) ============ */
 const cs=$('#case'); let lastFocus;
-function openCase(i){ const p=PROJECTS[i],n=PROJECTS[(i+1)%4];
-  cs.innerHTML=`<div class="case-bar"><span class="mono">Case study 0${i+1} / 04</span><a class="btn" href="#work" style="padding:10px 18px">Close ✕</a></div>
+function openCase(i){ const p=PROJECTS[i],n=PROJECTS[(i+1)%PROJECTS.length];
+  cs.innerHTML=`<div class="case-bar"><span class="mono">Case study 0${i+1} / 0${PROJECTS.length}</span><a class="btn" href="#work" style="padding:10px 18px">Close ✕</a></div>
   <div class="case-hero"><img src="assets/work/${p.id}-1.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%"><h2>${p.name}</h2></div>
   <div class="case-body"><aside class="case-meta mono">${[['Category',p.cat],['Role',''],['Year',''],['Status',''],['Stack','']].map(([k,v])=>`<div><span>${k}</span><span style="color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:16px" class="${v?'':'todo'}">${v||'To confirm'}</span></div>`).join('')}
   <div style="border:0;text-transform:none;letter-spacing:0;line-height:1.5">The frames on this page are concept frames standing in for approved project screenshots.</div></aside>
@@ -3736,7 +3743,7 @@ const HELIXWORK=(function(){
   const SCREENS=6;                                   // story length, in screen heights
   // ribbon: twelve frames, three per project; the closing grid: one landing frame per project
   const frames=[]; [0,1,2].forEach(v=>PROJECTS.forEach(p=>frames.push({src:`assets/work/${p.id}-${v}.webp`,title:p.name})));
-  const ribbon=frames.slice(0,12).reverse(), tiles=PROJECTS.map(p=>({src:`assets/work/${p.id}-0.webp`,title:p.name,cat:p.cat,href:'#work-'+p.id}));
+  const ribbon=Array.from({length:12},(_,i)=>frames[i%frames.length]).reverse(), tiles=PROJECTS.map(p=>({src:`assets/work/${p.id}-0.webp`,title:p.name,cat:p.cat,href:'#work-'+p.id}));
   const S=HX.slices, n=ribbon.length;
   const letters=(t,d0)=>[...t].map((c,i)=>`<span class="hrh-ch" style="animation-delay:${(d0+i*.045).toFixed(3)}s">${c===' '?'<span style="display:inline-block;width:.12em"></span>':c}</span>`).join('');
   const GREET='Selected', NAME='Work’';
@@ -3750,7 +3757,7 @@ const HELIXWORK=(function(){
     <div class="hrh-intro" id="hrhIntro" role="heading" aria-level="2"><span class="hi-a"><i>let me</i> <i>introduce</i></span><span class="hi-b"><i>myself</i> <i>again.</i></span><span class="hi-c"><i>i’m</i> <b>IESVSZ.</b></span></div>
     <div class="hrh-count" id="hrhCount"><span class="hrh-fade" style="display:block">( ${PROJECTS.length} projects · ${frames.length} frames )</span></div>
     <div class="hrh-grid" id="hrhGrid">${tiles.map((t,i)=>`<a class="hrh-card" href="${t.href}" data-cur="Open" aria-label="${t.title}, ${t.cat}: open case study"><div class="hrh-card-img"><img src="${t.src}" alt="" loading="lazy" draggable="false"></div><div class="hrh-cap" style="opacity:0"><span>${t.title} — ${t.cat}</span><span>${i+1}/${tiles.length}</span></div></a>`).join('')}</div>
-    <div class="hrh-foot" id="hrhFoot"><p class="hrh-bio hrh-fade">Chapter 03 · The work. Four projects, four worlds: maritime technology, ocean data, digital publishing and a healthcare robot.</p><span class="hrh-hint hrh-fade">scroll ↓</span></div>
+    <div class="hrh-foot" id="hrhFoot"><p class="hrh-bio hrh-fade">Chapter 03 · The work. Three projects, three worlds: maritime technology, ocean data and digital publishing.</p><span class="hrh-hint hrh-fade">scroll ↓</span></div>
   </div>`;
   const stage=$('#hrhStage'), view=$('.hrh-view',root), group=$('#hrhGroup'), screw=$('#hrhScrew'), l1=$('#hrhL1'), l2=$('#hrhL2'), port=$('#hrhPort'), countEl=$('#hrhCount'), intro=$('#hrhIntro'), foot=$('#hrhFoot'), grid=$('#hrhGrid');
   const slices=[...screw.children], cards=[...grid.children];
@@ -3937,7 +3944,7 @@ const HELIXWORK=(function(){
     const chh=countEl.offsetHeight, baseline2=topY+capH*2+lg*f;
     countEl.style.left=px(W/2+left); countEl.style.top=px(mobile?H/2+baseline2+22:H/2+topY-chh-16);
     // closing grid: two columns of project cards, sized so the whole grid fits under the site nav
-    const cols=mobile?1:2, gx=mobile?12:Math.round(g*.9), gy=mobile?18:Math.round(g*1.1), navH=78, capRow=24;
+    const cols=mobile?1:(tiles.length%2?3:2), gx=mobile?12:Math.round(g*.9), gy=mobile?18:Math.round(g*1.1), navH=78, capRow=24;
     L.cols=cols; L.top=navH+(mobile?8:g*.3);
     const rows=Math.ceil(tiles.length/cols), avail=H-L.top-g;
     let tw=(W-2*g-(cols-1)*gx)/cols; const fitTw=((avail-(rows-1)*gy)/rows-capRow)*1.5;
@@ -4067,43 +4074,29 @@ const SKILLWALL=(function(){
   if('outputEncoding' in renderer) renderer.outputEncoding=T.sRGBEncoding;
   holder.append(renderer.domElement);
   const lin=(hx)=>new T.Color(hx).convertSRGBToLinear(); // r128 treats hex as linear; the output is sRGB
-  const scene=new T.Scene(); scene.background=lin('#EDEAE4');
+  const scene=new T.Scene(); scene.background=lin('#FFFFFF');
   const cam=new T.PerspectiveCamera(30,1,.5,400);
-  scene.add(new T.HemisphereLight(0xffffff,0xd8d1c6,.95));
-  const sun=new T.DirectionalLight(0xfff1e4,1.15); sun.position.set(-14,22,26); sun.castShadow=true;
+  scene.add(new T.HemisphereLight(0xffffff,0xe6e3de,.82));
+  const sun=new T.DirectionalLight(0xffffff,.92); sun.position.set(-14,22,26); sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-26,right:26,top:16,bottom:-6,near:1,far:90}); sun.shadow.bias=-.0008; sun.shadow.radius=4;
   scene.add(sun);
-  const fill=new T.DirectionalLight(0xfff4ea,.3); fill.position.set(18,6,14); scene.add(fill);
+  const fill=new T.DirectionalLight(0xffffff,.22); fill.position.set(18,6,14); scene.add(fill);
   // the wall and the ledge the letters stand on
-  // a gallery wall, not a blank one: warm plaster, a faint kolam mural in oxblood, and afternoon window light falling across it
-  const wallTex=(()=>{ const W=2048,H=840,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
-    const bg=g.createRadialGradient(W*.5,H*.62,40,W*.5,H*.62,W*.62); bg.addColorStop(0,'#DDD2C0'); bg.addColorStop(.55,'#CDBFAA'); bg.addColorStop(1,'#AE9E87'); g.fillStyle=bg; g.fillRect(0,0,W,H);
-    // plaster grain
-    const im=g.getImageData(0,0,W,H), d=im.data; for(let i=0;i<d.length;i+=4){ const n=(Math.random()-.5)*7; d[i]+=n; d[i+1]+=n; d[i+2]+=n } g.putImageData(im,0,0);
-    // kolam mural: a dot grid with loops woven round it, very faint, centred behind the word
-    g.save(); g.translate(W*.5,H*.5); g.strokeStyle='rgba(122,14,18,.2)'; g.fillStyle='rgba(122,14,18,.26)'; g.lineWidth=2.4; const S=58, N=7;
-    for(let i=-N;i<=N;i++) for(let j=-3;j<=3;j++){ const x=i*S, y=j*S; if(Math.abs(i)+Math.abs(j)>N) continue; g.beginPath(); g.arc(x,y,3.2,0,6.3); g.fill();
-      g.beginPath(); g.moveTo(x-S/2,y); g.quadraticCurveTo(x,y-S*.62,x+S/2,y); g.quadraticCurveTo(x,y+S*.62,x-S/2,y); g.stroke() }
-    for(let k=1;k<=3;k++){ g.beginPath(); g.ellipse(0,0,S*(N+1.2)*k/3,S*3.9*k/3,0,0,6.3); g.stroke() } g.restore();
-    // window light: three tall slanted panes, soft-edged
-    g.save(); g.globalCompositeOperation='lighter'; g.filter='blur(18px)'; g.fillStyle='rgba(255,232,190,.22)';
-    for(let k=0;k<3;k++){ const x0=W*.16+k*W*.1; g.beginPath(); g.moveTo(x0,0); g.lineTo(x0+W*.075,0); g.lineTo(x0+W*.075+W*.2,H); g.lineTo(x0+W*.2,H); g.closePath(); g.fill() }
-    g.restore();
-    g.save(); g.globalCompositeOperation='multiply'; g.filter='blur(20px)'; const vg=g.createLinearGradient(0,0,0,H); vg.addColorStop(0,'rgba(120,100,80,.25)'); vg.addColorStop(.35,'rgba(255,255,255,0)'); g.fillStyle=vg; g.fillRect(0,0,W,H); g.restore();
-    const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; t.anisotropy=8; return t })();
-  const floorTex=(()=>{ const W=1024,H=512,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
-    const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#BFB09A'); gr.addColorStop(1,'#9C8C76'); g.fillStyle=gr; g.fillRect(0,0,W,H);
-    const im=g.getImageData(0,0,W,H), d=im.data; for(let i=0;i<d.length;i+=4){ const n=(Math.random()-.5)*10; d[i]+=n; d[i+1]+=n; d[i+2]+=n } g.putImageData(im,0,0);
-    g.strokeStyle='rgba(90,70,50,.10)'; g.lineWidth=2; for(let x=0;x<W;x+=128){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke() }
+  // a clean white gallery: a wall that stays paper-white where the light lands, a pale floor, and the letters' shadows for depth
+  const wallTex=(()=>{ const W=1024,H=512,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+    const bg=g.createRadialGradient(W*.5,H*.58,20,W*.5,H*.58,W*.7); bg.addColorStop(0,'#FFFFFF'); bg.addColorStop(.65,'#FDFDFC'); bg.addColorStop(1,'#F6F5F3'); g.fillStyle=bg; g.fillRect(0,0,W,H);
     const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; return t })();
-  const wallM=new T.MeshStandardMaterial({map:wallTex,color:lin('#C2B8AA'),roughness:.95});
+  const floorTex=(()=>{ const W=512,H=512,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+    const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#F1F0ED'); gr.addColorStop(1,'#E2E0DC'); g.fillStyle=gr; g.fillRect(0,0,W,H);
+    const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; return t })();
+  const wallM=new T.MeshStandardMaterial({map:wallTex,color:0xffffff,roughness:1});
   const wall=new T.Mesh(new T.PlaneGeometry(220,90),wallM); wall.position.set(0,20,-.02); wall.receiveShadow=true; scene.add(wall);
-  const floor=new T.Mesh(new T.PlaneGeometry(220,60),new T.MeshStandardMaterial({map:floorTex,roughness:.8})); floor.rotation.x=-Math.PI/2; floor.position.set(0,-.01,30); floor.receiveShadow=true; scene.add(floor);
+  const floor=new T.Mesh(new T.PlaneGeometry(220,60),new T.MeshStandardMaterial({map:floorTex,roughness:.9})); floor.rotation.x=-Math.PI/2; floor.position.set(0,-.01,30); floor.receiveShadow=true; scene.add(floor);
 
   // ---- letters: a thick hollow frame (outline minus the eroded inside), extruded, with a back panel
   const SX=1.42, D=2.1, total=LETTERS_GEO.width*SX;
-  const letterM=new T.MeshStandardMaterial({color:lin('#151515'),roughness:.62});
-  const innerM=new T.MeshStandardMaterial({color:lin('#D9D2C6'),roughness:.9});
+  const letterM=new T.MeshStandardMaterial({color:lin('#111111'),roughness:.5});
+  const innerM=new T.MeshStandardMaterial({color:lin('#F2F1EE'),roughness:.95});
   const shapeOf=(pts)=>{const s=new T.Shape(); pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])); return s};
   const pathOf=(pts)=>{const s=new T.Path(); pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])); return s};
   const word=new T.Group(); scene.add(word);
@@ -4118,7 +4111,7 @@ const SKILLWALL=(function(){
   });
 
   // ---- covers: a solid red face on every letter, hinged at its foot; they fall forward one by one
-  const coverM=new T.MeshStandardMaterial({color:lin('#6E0D11'),roughness:.5,metalness:.05});
+  const coverM=new T.MeshStandardMaterial({color:lin('#7A0E12'),roughness:.45,metalness:.05});
   const covers=LETTERS_GEO.letters.map((g,i)=>{ const pivot=new T.Group(); pivot.position.set(g.x*SX-total/2,0,D+.02); pivot.scale.x=SX; scene.add(pivot);
     g.outer.forEach(o=>{ const m=new T.Mesh(new T.ExtrudeGeometry(shapeOf(o),{depth:.32,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:3,curveSegments:2}),coverM); m.castShadow=true; m.receiveShadow=true; pivot.add(m) });
     return pivot });
@@ -4126,67 +4119,24 @@ const SKILLWALL=(function(){
   function uncover(r){ covers.forEach((c,i)=>{ const o=ORDER.indexOf(i), k=Math.min(1,Math.max(0,(r-o*.11)/.42)), e=k*k;
     c.visible=k<1; c.rotation.x=e*1.62; c.rotation.z=Math.sin(k*Math.PI)*wob[i]; c.position.y=-Math.max(0,k-.75)*12; c.position.z=D+.02+e*.6 });
     return i=>{ const o=ORDER.indexOf(i); return Math.min(1,Math.max(0,(r-o*.11-.12)/.4)) } }
-  // ---- skill screens, drawn on canvases
-  const K='#0A0A0A', M='#430001', W='#F7F3EE', R='#C8161E';
-  function screen(i,w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); const f=(s,wt)=>`${wt||600} ${s}px "DM Sans", Arial, sans-serif`;
-    const rr=(x,y,ww,hh,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(x,y,ww,hh,r):g.rect(x,y,ww,hh);g.fill()};
-    g.fillStyle=W; g.fillRect(0,0,w,h);
-    const top=(t)=>{g.fillStyle=K;g.font=f(h*.03,700);g.fillText('IESVSZ',w*.06,h*.06);g.fillStyle=R;g.font=f(h*.026,600);g.textAlign='right';g.fillText(t,w*.94,h*.06);g.textAlign='left'};
-    if(i===0){ top('Moodboard'); const cols=[M,K,R,'#e9dccf',M,'#d8c9b8'];
-      for(let n=0;n<6;n++){rr(w*.06+(n%2)*w*.45,h*.1+Math.floor(n/2)*h*.2,w*.43,h*.18,18,cols[n])}
-      g.fillStyle=K;g.font=f(h*.06,900);g.fillText('Story first.',w*.06,h*.8);g.font=f(h*.024,500);g.fillStyle='#6b6b6b';g.fillText('Mood, voice and rules for the work.',w*.06,h*.85);
-      rr(w*.06,h*.89,w*.88,h*.06,h*.03,K); g.fillStyle=W;g.font=f(h*.024,700);g.textAlign='center';g.fillText('Set the direction',w/2,h*.928);g.textAlign='left';
-    } else if(i===1){ top('Type & colour'); g.fillStyle=K; g.font=`900 ${h*.42}px "DM Sans", Arial`; g.fillText('Aa',w*.05,h*.52);
-      g.font=f(h*.045,700); g.fillText('DM Sans',w*.56,h*.22); g.font=f(h*.03,500); g.fillStyle='#6b6b6b'; g.fillText('Display · Text · Mono',w*.56,h*.29);
-      [K,M,R,W,'#e9dccf'].forEach((c,n)=>{rr(w*.56+n*w*.075,h*.36,w*.06,w*.06,w*.03,c); if(c===W){g.strokeStyle='#ccc';g.lineWidth=2;g.stroke()}});
-      g.strokeStyle='rgba(10,10,10,.14)'; g.lineWidth=2; for(let n=0;n<=12;n++){const x=w*.05+n*w*.075; g.beginPath(); g.moveTo(x,h*.62); g.lineTo(x,h*.94); g.stroke()}
-      rr(w*.05,h*.66,w*.45,h*.24,10,M); rr(w*.53,h*.66,w*.22,h*.11,10,K); rr(w*.53,h*.79,w*.22,h*.11,10,R); rr(w*.78,h*.66,w*.17,h*.24,10,'#e9dccf');
-    } else if(i===2){ g.fillStyle='#111'; g.fillRect(0,0,w,h); rr(0,0,w,h*.07,0,'#1d1d1d'); ['#ff5f57','#febc2e','#28c840'].forEach((c,n)=>{g.fillStyle=c;g.beginPath();g.arc(w*.03+n*w*.03,h*.035,h*.014,0,7);g.fill()});
-      g.fillStyle='#9a9a9a'; g.font=f(h*.03,500); g.fillText('hero.tsx',w*.14,h*.045);
-      const lines=[[R,'export function '],[W,'Hero'],['#9a9a9a','() {'],null,['#9a9a9a','  const '],[W,'curls '],['#9a9a9a','= '],[R,'useStrands'],[W,'(860)'],null,['#9a9a9a','  return '],[W,'<Stage '],[R,'physics'],[W,' />'],null,['#9a9a9a','}']];
-      let x=w*.06,y=h*.17; g.font=`500 ${h*.042}px "DM Sans", Arial, sans-serif`;
-      for(const s of lines){ if(!s){x=w*.06;y+=h*.075;continue} g.fillStyle=s[0]; g.fillText(s[1],x,y); x+=g.measureText(s[1]).width }
-      for(let n=0;n<5;n++){ g.fillStyle='rgba(247,243,238,.12)'; rr(w*.06,h*(.55+n*.075),w*(.25+((n*37)%40)/100),h*.03,6,'rgba(247,243,238,.12)') }
-      rr(w*.66,h*.55,w*.28,h*.3,10,M); g.fillStyle=W; g.font=f(h*.05,800); g.fillText('100',w*.7,h*.69); g.font=f(h*.025,500); g.fillText('Lighthouse target',w*.7,h*.75);
-    } else if(i===3){ top('Easing'); g.strokeStyle='rgba(10,10,10,.15)'; g.lineWidth=2; g.strokeRect(w*.08,h*.12,w*.84,w*.84);
-      g.strokeStyle=R; g.lineWidth=w*.014; g.beginPath(); g.moveTo(w*.08,h*.12+w*.84); g.bezierCurveTo(w*.08+w*.84*.65,h*.12+w*.84,w*.08+w*.84*.35,h*.12,w*.92,h*.12); g.stroke();
-      [[.08,.12+.84*w/h],[.92,.12]].forEach(([a,b])=>{g.fillStyle=K;g.beginPath();g.arc(w*a,h*b,w*.025,0,7);g.fill()});
-      g.fillStyle=K; g.font=f(h*.034,700); g.fillText('power3.inOut',w*.08,h*.12+w*.84+h*.06);
-      for(let n=0;n<3;n++){ rr(w*.08,h*(.66+n*.085),w*.84,h*.055,h*.0275,'#eee6dc'); rr(w*(.1+n*.18),h*(.66+n*.085)+h*.01,w*(.3+n*.08),h*.035,h*.0175,n===1?R:M) }
-    } else if(i===4){ g.fillStyle=K; g.fillRect(0,0,w,h); for(let n=0;n<900;n++){ const t=n/900*Math.PI*14, r=(n/900)*h*.42, x=w/2+Math.cos(t)*r*1.25, y=h/2+Math.sin(t)*r*.9;
-        g.fillStyle=n%7===0?R:`rgba(247,243,238,${.25+.6*(n/900)})`; g.beginPath(); g.arc(x,y,1.2+2.6*(n/900),0,7); g.fill() }
-      g.fillStyle=W; g.font=f(h*.05,800); g.fillText('Particles',w*.05,h*.1); g.font=f(h*.03,500); g.fillStyle='#9a9a9a'; g.fillText('900 points · one spiral',w*.05,h*.16);
-    } else { top('User flow'); const box=(x,y,t,c)=>{rr(w*x,h*y,w*.38,h*.09,14,c);g.fillStyle=c===W?K:W;g.font=f(h*.03,700);g.fillText(t,w*x+w*.04,h*y+h*.058)};
-      box(.31,.13,'Problem',M); box(.08,.33,'Booking',K); box(.54,.33,'Billing',K); box(.31,.53,'One system',R);
-      g.strokeStyle=K; g.lineWidth=4; [[.5,.22,.27,.33],[.5,.22,.73,.33],[.27,.42,.5,.53],[.73,.42,.5,.53]].forEach(([a,b,c2,d])=>{g.beginPath();g.moveTo(w*a,h*b);g.lineTo(w*c2,h*d);g.stroke()});
-      g.fillStyle=K; g.font=f(h*.05,800); g.fillText('Map it first.',w*.08,h*.78); g.font=f(h*.026,500); g.fillStyle='#6b6b6b'; g.fillText('States, edge cases, then the screens.',w*.08,h*.83);
-      rr(w*.08,h*.88,w*.84,h*.06,h*.03,K); g.fillStyle=W; g.font=f(h*.024,700); g.textAlign='center'; g.fillText('Continue',w/2,h*.918); g.textAlign='left' }
-    const t=new T.CanvasTexture(c); if('encoding' in t) t.encoding=T.sRGBEncoding; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t }
-
-  // ---- devices
-  const bodyM=new T.MeshStandardMaterial({color:lin('#cfcac4'),roughness:.35,metalness:.55});
-  const bezelM=new T.MeshStandardMaterial({color:'#101010',roughness:.5});
-  const rounded=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2; s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h); s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s};
-  function slab(w,h,r,d,tex){ const g=new T.Group();
-    const body=new T.Mesh(new T.ExtrudeGeometry(rounded(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2,curveSegments:6}),bodyM); body.castShadow=true; g.add(body);
-    const bez=new T.Mesh(new T.ShapeGeometry(rounded(w-.08,h-.08,r*.9),6),bezelM); bez.position.z=d+.035; g.add(bez);
-    const scr=new T.Mesh(new T.PlaneGeometry(w-.26,h-.26),new T.MeshBasicMaterial({map:tex,toneMapped:false})); scr.position.z=d+.04; g.add(scr); return g }
-  function device(kind,i){
-    if(kind==='phone') return slab(1.9,3.95,.28,.16,screen(i,720,1500));
-    if(kind==='tablet') return slab(4.6,3.3,.24,.14,screen(i,1200,840));
-    const g=new T.Group(); const lid=slab(5.2,3.4,.16,.1,screen(i,1280,820)); lid.position.y=1.7; lid.rotation.x=-.16; g.add(lid);
-    const base=new T.Mesh(new T.ExtrudeGeometry(rounded(5.4,3.3,.2),{depth:.14,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:1}),bodyM); base.rotation.x=-Math.PI/2; base.position.set(0,0,1.65); base.castShadow=true; g.add(base);
-    const keys=new T.Mesh(new T.PlaneGeometry(4.6,1.7),new T.MeshStandardMaterial({color:lin('#2a2a2a'),roughness:.6})); keys.rotation.x=-Math.PI/2; keys.position.set(0,.165,.95); g.add(keys);
+  // ---- one framed design per letter: a slim black frame, the print set flush, a soft shadow on the white wall
+  const frameM=new T.MeshStandardMaterial({color:lin('#111111'),roughness:.4,metalness:.15});
+  const texL=new T.TextureLoader(), MAXA=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const FW=[2.6,3.7,3.9,3.6,3.3,3.3];
+  function frame(i){ const d=DESIGNS[i], w=FW[i], h=w*d.h/d.w, b=.1, g=new T.Group();
+    const body=new T.Mesh(new T.BoxGeometry(w+b*2,h+b*2,.14),frameM); body.position.z=.07; body.castShadow=true; body.receiveShadow=true; g.add(body);
+    const tex=texL.load('assets/designs/'+d.id+'.webp'); if('encoding' in tex) tex.encoding=T.sRGBEncoding; tex.anisotropy=MAXA;
+    const img=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,toneMapped:false})); img.position.z=.145; g.add(img);
     return g }
-  // where each device sits on its letter: [x offset, y, z, tilt y]
-  const PLACE=[[0,4.6,D+.55,.12],[.2,3.2,D+.5,-.08],[0,.02,D+.25,0],[0,4.2,D+.6,.1],[.1,5.4,D+.5,-.1],[0,4.4,D+.55,.12]];
-  const devices=SKILLS.map((s,i)=>{ const d=device(s.dev,i); const p=PLACE[i]; d.position.set(letterX[i]+p[0],p[1],p[2]); d.rotation.y=p[3]; d.userData={y:p[1],ph:i*1.3,dev:s.dev}; scene.add(d); return d });
+  // where each frame hangs in front of its letter: [x offset, y, z, tilt y]
+  const PLACE=[[0,5.0,D+.5,.1],[.25,5.0,D+.45,-.08],[0,5.0,D+.5,.06],[0,5.7,D+.55,.1],[.1,5.0,D+.5,-.08],[0,5.0,D+.5,.1]];
+  const devices=SKILLS.map((s,i)=>{ const d=frame(i); const p=PLACE[i]; d.position.set(letterX[i]+p[0],p[1],p[2]); d.rotation.y=p[3]; d.userData={y:p[1],ph:i*1.3,dev:'frame'}; scene.add(d); return d });
 
   // ---- camera path: overview, a close-up per letter, overview
   const fovT=Math.tan(15*Math.PI/180);
-  const stops=()=>{ const asp=Math.max(.5,cam.aspect), close=Math.max(17/(2*fovT), (12/asp)/(2*fovT)), wide=Math.max((total*1.12/2)/(fovT*asp),18/(2*fovT));
+  const stops=()=>{ const asp=Math.max(.5,cam.aspect), close=Math.max(15.5/(2*fovT), (11/asp)/(2*fovT)), wide=Math.max((total*1.12/2)/(fovT*asp),18/(2*fovT));
     const ov={x:0,y:5.4,z:wide,tx:0,ty:5.2};
-    return [{x:0,y:5.2,z:wide*.9,tx:0,ty:5.2},ov].concat(letterX.map((x,i)=>({x:x+.9,y:5.8,z:close,tx:x,ty:4.8}))).concat([{...ov,z:wide*1.04}]) };
+    return [{x:0,y:5.2,z:wide*.9,tx:0,ty:5.2},ov].concat(letterX.map((x,i)=>({x:x+.7,y:5.1,z:close,tx:x,ty:4.2}))).concat([{...ov,z:wide*1.04}]) };
   const sm=t=>t*t*(3-2*t);
   let VW=0,VH=0, curP=0, active=-1, mx=0, my=0, smx=0, smy=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
